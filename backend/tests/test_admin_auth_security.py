@@ -10,9 +10,16 @@ import requests
 import os
 import time
 
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', '') or 'http://localhost:8001'
-BASE_URL = BASE_URL.rstrip('/')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', '').rstrip('/')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
+pytestmark = pytest.mark.skipif(
+    not BASE_URL or not ADMIN_PASSWORD,
+    reason='Set REACT_APP_BACKEND_URL and ADMIN_PASSWORD to run live admin security tests.',
+)
+pytestmark = pytest.mark.skipif(
+    not BASE_URL or not ADMIN_PASSWORD,
+    reason='Set REACT_APP_BACKEND_URL and ADMIN_PASSWORD to run live admin security tests.',
+)
 
 
 class TestAdminLoginAuth:
